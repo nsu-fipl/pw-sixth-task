@@ -17,7 +17,7 @@
 git clone https://github.com/keon/algorithms.git
 cd algorithms
 git checkout bd1d152
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/Scripts/activate
 pip install pytest
 python -m pytest tests/test_heap.py tests/test_queue.py -q
 ```

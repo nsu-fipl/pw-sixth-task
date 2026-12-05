@@ -17,7 +17,7 @@
 git clone https://github.com/TheAlgorithms/Python.git
 cd Python
 git checkout 30507bb
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/Scripts/activate
 pip install pytest
 python -m pytest strings/bpe_tokenizer.py -q
 ```

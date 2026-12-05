@@ -17,7 +17,7 @@
 git clone https://github.com/yzhao062/pyod.git
 cd pyod
 git checkout e9d8670
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/Scripts/activate
 pip install -e . pytest
 python -m pytest pyod/test/test_hbos_small_samples.py -q
 ```

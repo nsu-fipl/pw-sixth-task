@@ -17,14 +17,16 @@
 git clone https://github.com/scikit-learn-contrib/imbalanced-learn.git
 cd imbalanced-learn
 git checkout 8504e95
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e . pytest
+python3 -m venv .venv && source .venv/Scripts/activate
+pip install -e . pytest "scipy<1.18"
 python -m pytest imblearn/over_sampling/tests/test_adasyn.py -q
 ```
 
 Тесты пройдут: `3 passed`. Это golden-тесты на маленьком наборе из 20 точек — баг они не замечают.
 
 > Запускайте из корня репозитория (или после `pip install -e .`). Если запустить из другой папки, Python возьмёт установленную из pip версию библиотеки, и вы будете тестировать не тот код, который правите.
+
+> **Про scipy.** Ставьте его версией ниже 1.18 (это уже вписано в команду выше): в scipy 1.18 функцию `scipy.spatial.distance_matrix` объявили устаревшей, а в `pyproject.toml` проекта включено `filterwarnings = ["error::DeprecationWarning"]` — то есть любое такое предупреждение превращается в падение теста. К заданию это отношения не имеет. Если переустанавливать scipy не хочется, запускайте тесты так: `python -m pytest <путь> -q -W ignore::DeprecationWarning`.
 
 ---
 

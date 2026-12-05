@@ -17,7 +17,7 @@
 git clone https://github.com/mammothb/symspellpy.git
 cd symspellpy
 git checkout 80d341d
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/Scripts/activate
 pip install -e . pytest pytest-xdist
 python -m pytest tests/test_symspellpy_lookup.py -q
 ```
